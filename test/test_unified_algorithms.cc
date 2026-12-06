@@ -426,3 +426,26 @@ TEST_CASE("Unified Scaler Interface Consistency") {
         }
     }
 }
+TEST_CASE("2xSaI blends the bottom pixel along an A-D edge when no neighbour agrees") {
+    // The 4x4 neighbourhood of source pixel (1, 1): A matches D, B differs from C,
+    // and neither the A-G-C-O nor the A-B-H-M pattern holds for the bottom pixel
+    const uvec3 black{0, 0, 0};
+    const uvec3 red{255, 0, 0};
+    const uvec3 green{0, 255, 0};
+    const uvec3 blue{0, 0, 255};
+
+    TestInputImageRGB src = create_solid_color(4, 4, black);
+    src.at(1, 1) = red;   // A
+    src.at(2, 2) = red;   // D
+    src.at(2, 1) = green; // B
+    src.at(1, 2) = blue;  // C
+
+    auto out = scale_2x_sai<TestInputImageRGB, TestImage>(src);
+    REQUIRE(out.width() == 8);
+    REQUIRE(out.height() == 8);
+
+    CHECK(colors_equal(out.at(2, 2), red));                      // A itself
+    CHECK(colors_equal(out.at(3, 2), mix(red, green, 0.5f)));    // right: A and B
+    CHECK(colors_equal(out.at(2, 3), mix(red, blue, 0.5f)));     // bottom: A and C
+    CHECK(colors_equal(out.at(3, 3), red));                      // bottom right: A
+}

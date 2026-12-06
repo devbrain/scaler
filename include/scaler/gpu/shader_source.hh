@@ -545,7 +545,7 @@ namespace scaler::gpu::shader_source {
                 if ((A == G && C == O) || (A == B && A == H && G != C && C == M)) {
                     bottom_interp = A;
                 } else {
-                    bottom_interp = A;
+                    bottom_interp = mix(A, C, 0.5);
                 }
 
                 bottom_right_interp = A;

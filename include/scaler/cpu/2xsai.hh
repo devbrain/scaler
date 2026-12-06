@@ -83,7 +83,7 @@ namespace scaler {
                     if ((A == G && C == O) || (A == B && A == H && G != C && C == M)) {
                         bottom_interp = A;
                     } else {
-                        bottom_interp = A;
+                        bottom_interp = mix(A, C, 0.5f);
                     }
 
                     bottom_right_interp = A;
