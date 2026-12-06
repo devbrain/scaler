@@ -84,7 +84,7 @@ void writeGoldenData(const std::string& algorithm_name,
     }
 
     file << "};\n\n";
-    file << "const size_t GOLDEN_" << upper_name << "_SIZE = sizeof(GOLDEN_"
+    file << "[[maybe_unused]] const size_t GOLDEN_" << upper_name << "_SIZE = sizeof(GOLDEN_"
          << upper_name << "_DATA);\n";
 
     std::cout << "Generated " << filename << " (" << width << "x" << height
